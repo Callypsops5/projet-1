@@ -12,22 +12,18 @@ body.dark {
   --card: #2a1f1d;
 }
 
-body {
+html, body {
+  width: 100%;
   margin: 0;
+  overflow-x: hidden;
+}
+
+body {
   font-family: Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
   transition: 0.4s ease;
-  overflow-x: hidden;
-}
-
-body {
-  display: block !important;
-}
-
-html, body {
-  width: 100%;
-  overflow-x: hidden;
+  line-height: 1.5;
 }
 
 /* FORCER LE FLOW VERTICAL */
@@ -50,31 +46,40 @@ body > section {
   z-index: 1000;
 }
 
-/* HERO */
+/* HERO + MANIFESTO */
 .hero,
 .manifesto {
-  min-height: 100vh;
+  min-height: 90vh;
   display: flex;
   align-items: center;
+  justify-content: center;
   position: relative;
-}
-
-.hero {
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 60px;
+  box-sizing: border-box;
   padding: 80px;
   overflow: hidden;
 }
 
-/* IMPORTANT : donne une profondeur */
 .hero-image img {
   transform-origin: center;
   will-change: transform;
 }
 
-.hero-content {
+.hero-content,
+.manifesto-text {
+  flex: 1;
   max-width: 500px;
 }
 
+.hero-image,
+.manifesto-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* TEXT */
 .subtitle {
   opacity: 0.7;
   letter-spacing: 1px;
@@ -91,6 +96,7 @@ body > section {
   line-height: 1.6;
 }
 
+/* BUTTONS */
 .buttons {
   margin-top: 30px;
   display: flex;
@@ -110,21 +116,28 @@ body > section {
   border: none;
 }
 
-.hero-image img {
-  width: 400px;
+/* IMAGES */
+.hero-image,
+.manifesto-image {
+  flex: 0 1 420px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img,
+.manifesto-image img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
   border-radius: 20px;
   object-fit: cover;
+  display: block;
 }
 
 /* MANIFESTO */
 .manifesto {
-  justify-content: space-between;
   gap: 80px;
-  margin-top: -5vh;
-}
-
-.manifesto-text {
-  max-width: 500px;
 }
 
 .manifesto-text h2 {
@@ -139,26 +152,36 @@ body > section {
   margin-bottom: 15px;
 }
 
-.manifesto-image img {
-  width: 420px;
-  border-radius: 20px;
-  object-fit: cover;
+/* COLLECTION */
+.hero,
+.manifesto,
+.collection {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-/* COLLECTION */
+.collection {
+  min-height: 80vh;
+  padding: 100px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .collection-title {
   font-size: 42px;
   font-weight: 300;
   margin-bottom: 60px;
+  text-align: center;
 }
 
 .cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 40px;
 }
 
 .card {
-  flex: 1;
   background: var(--card);
   border-radius: 20px;
   overflow: hidden;
@@ -169,10 +192,12 @@ body > section {
 
 .card img {
   width: 100%;
-  height: 250px;
+  height: 280px;
   object-fit: cover;
   border-radius: 15px;
   margin-bottom: 15px;
+  display: block;
+  background-color: var(--accent);
 }
 
 .card h3 {
@@ -189,7 +214,32 @@ body > section {
   transform: translateY(-8px);
 }
 
+/* SECTIONS */
 section {
   padding: 80px 60px;
   position: relative;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero,
+  .manifesto {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 60px 30px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image,
+  .manifesto-image {
+    width: 100%;
+  }
+
+  .hero-image img,
+  .manifesto-image img {
+    max-width: 100%;
+  }
 }
