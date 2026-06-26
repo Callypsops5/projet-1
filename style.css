@@ -1,0 +1,180 @@
+:root {
+  --bg: #f7f1e8;
+  --text: #2b1d1b;
+  --accent: #d8b56a;
+  --card: #fff7ef;
+}
+
+body.dark {
+  --bg: #1d1615;
+  --text: #f3e6d6;
+  --accent: #d8b56a;
+  --card: #2a1f1d;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.4s ease;
+  overflow-x: hidden;
+}
+
+/* Toggle */
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  background: var(--card);
+  color: var(--text);
+  z-index: 1000;
+}
+
+/* HERO */
+.hero,
+.manifesto {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hero {
+  justify-content: space-between;
+  padding: 80px;
+  overflow: hidden;
+}
+
+/* IMPORTANT : donne une profondeur */
+.hero-image img {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.hero-content {
+  max-width: 500px;
+}
+
+.subtitle {
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+.title {
+  font-size: 64px;
+  margin: 20px 0;
+  font-weight: 300;
+}
+
+.description {
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: 1px solid var(--text);
+  background: transparent;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--accent);
+  border: none;
+}
+
+.hero-image img {
+  width: 400px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* MANIFESTO */
+.manifesto {
+  justify-content: space-between;
+  gap: 80px;
+  margin-top: -5vh;
+}
+
+.manifesto-text {
+  max-width: 500px;
+}
+
+.manifesto-text h2 {
+  font-size: 42px;
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.manifesto-text p {
+  line-height: 1.7;
+  opacity: 0.8;
+  margin-bottom: 15px;
+}
+
+.manifesto-image img {
+  width: 420px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* COLLECTION */
+.collection-title {
+  font-size: 42px;
+  font-weight: 300;
+  margin-bottom: 60px;
+}
+
+.cards {
+  display: flex;
+  gap: 40px;
+}
+
+.card {
+  flex: 1;
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 20px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  margin: 10px 0;
+  font-weight: 400;
+}
+
+.card p {
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+section {
+  padding: 80px 60px;
+  position: relative;
+}
