@@ -21,6 +21,21 @@ body {
   overflow-x: hidden;
 }
 
+body {
+  display: block !important;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* FORCER LE FLOW VERTICAL */
+body > section {
+  width: 100%;
+  display: block;
+}
+
 /* Toggle */
 .theme-toggle {
   position: fixed;
