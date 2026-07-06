@@ -128,6 +128,64 @@ button {
   padding: 80px 60px;
 }
 
+/* Animated full-screen hero */
+.hero-animated {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/images/hero-cake.jpg');
+  background-size: cover;
+  background-position: center center;
+  filter: saturate(0.95) contrast(0.98) brightness(0.95);
+  transform: scale(1.03);
+  will-change: transform;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: var(--text);
+  max-width: 1100px;
+  padding: 48px 24px;
+}
+
+.animated-title {
+  display: inline-block;
+  font-size: clamp(2.4rem, 6vw, 5.2rem);
+  line-height: 1;
+  margin: 12px 0 6px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  overflow: visible;
+}
+
+.animated-title .char { display: inline-block; transform: translateY(0.125em); }
+
+.hero-animated::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(247,241,232,0.12) 0%, rgba(247,241,232,0.35) 60%, rgba(247,241,232,0.7) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-animated .subtitle { opacity: 0.95; }
+.hero-animated .description { max-width: 700px; margin: 12px auto 20px; opacity: 0.95; }
+.hero-animated .buttons { justify-content: center; }
+.hero-animated .btn { opacity: 0.98; }
+
 /* Hero visual improvements */
 .hero { padding-top: 120px; }
 

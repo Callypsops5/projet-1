@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SplitType from 'split-type';
 import './index.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -46,110 +47,123 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    const heroTimeline = gsap.timeline();
+    let initialized = false;
+    const init = () => {
+      if (initialized) return;
+      initialized = true;
 
-    heroTimeline
-      .from('.subtitle', { y: 20, opacity: 0, duration: 0.8 })
-      .from('.title', { y: 40, opacity: 0, duration: 0.9 }, '-=0.4')
-      .from('.description', { y: 20, opacity: 0, duration: 0.8 }, '-=0.5')
-      .from('.btn', { y: 20, opacity: 0, stagger: 0.15, duration: 0.6 }, '-=0.4')
-      .from('.hero-image', { scale: 1.1, opacity: 0, duration: 1 }, '-=0.6');
+      const heroTimeline = gsap.timeline();
 
-    gsap.to('.hero-content', {
-      y: -120,
-      opacity: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: 'bottom 85%',
-        end: 'bottom top',
-        scrub: 1
-      }
-    });
+      heroTimeline
+        .from('.subtitle', { y: 20, opacity: 0, duration: 0.8 })
+        .from('.title', { y: 40, opacity: 0, duration: 0.9 }, '-=0.4')
+        .from('.description', { y: 20, opacity: 0, duration: 0.8 }, '-=0.5')
+        .from('.btn', { y: 20, opacity: 0, stagger: 0.15, duration: 0.6 }, '-=0.4')
+        .from('.hero-image', { scale: 1.1, opacity: 0, duration: 1 }, '-=0.6');
 
-    gsap.to('.hero-image', {
-      scaleY: 1,
-      scaleX: 1,
-      y: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: 'center center',
-        end: 'bottom top',
-        scrub: 1
-      }
-    });
+      gsap.to('.hero-content', {
+        y: -120,
+        opacity: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'bottom 85%',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
 
-    gsap.from('.manifesto-text h2', {
-      scrollTrigger: {
-        trigger: manifestoRef.current,
-        start: 'top 85%'
-      },
-      y: 40,
-      opacity: 0,
-      duration: 1
-    });
+      gsap.to('.hero-image', {
+        scaleY: 1,
+        scaleX: 1,
+        y: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'center center',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
 
-    gsap.from('.manifesto-text p', {
-      scrollTrigger: {
-        trigger: manifestoRef.current,
-        start: 'top 85%',
-        end: 'bottom top',
-        scrub: 1
-      },
-      y: 60,
-      opacity: 0,
-      stagger: 0.2
-    });
+      gsap.from('.manifesto-text h2', {
+        scrollTrigger: {
+          trigger: manifestoRef.current,
+          start: 'top 85%'
+        },
+        y: 40,
+        opacity: 0,
+        duration: 1
+      });
 
-    gsap.to('.manifesto-image img', {
-      y: -120,
-      scale: 1.1,
-      scrollTrigger: {
-        trigger: manifestoRef.current,
-        start: 'top 80%',
-        end: 'bottom top',
-        scrub: 1
-      }
-    });
+      gsap.from('.manifesto-text p', {
+        scrollTrigger: {
+          trigger: manifestoRef.current,
+          start: 'top 85%',
+          end: 'bottom top',
+          scrub: 1
+        },
+        y: 60,
+        opacity: 0,
+        stagger: 0.2
+      });
 
-    gsap.from('.collection-title', {
-      scrollTrigger: {
-        trigger: collectionRef.current,
-        start: 'top 85%'
-      },
-      y: 60,
-      opacity: 0,
-      duration: 1.2
-    });
+      gsap.to('.manifesto-image img', {
+        y: -120,
+        scale: 1.1,
+        scrollTrigger: {
+          trigger: manifestoRef.current,
+          start: 'top 80%',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
 
-    gsap.from('.card', {
-      scrollTrigger: {
-        trigger: collectionRef.current,
-        start: 'top 80%',
-        end: 'top 30%',
-        scrub: 1
-      },
-      y: 100,
-      opacity: 1,
-      stagger: 0.2,
-      immediateRender: false
-    });
+      gsap.from('.collection-title', {
+        scrollTrigger: {
+          trigger: collectionRef.current,
+          start: 'top 85%'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1.2
+      });
 
-    gsap.set('.card img', { scaleY: 0.88, scaleX: 0.92, opacity: 1 });
+      gsap.from('.card', {
+        scrollTrigger: {
+          trigger: collectionRef.current,
+          start: 'top 80%',
+          end: 'top 30%',
+          scrub: 1
+        },
+        y: 100,
+        opacity: 1,
+        stagger: 0.2,
+        immediateRender: false
+      });
 
-    gsap.to('.card img', {
-      scaleY: 1,
-      scaleX: 1,
-      scrollTrigger: {
-        trigger: collectionRef.current,
-        start: 'top 85%',
-        end: 'bottom top',
-        scrub: 1
-      }
-    });
+      gsap.set('.card img', { scaleY: 0.88, scaleX: 0.92, opacity: 1 });
 
-    ScrollTrigger.refresh();
+      gsap.to('.card img', {
+        scaleY: 1,
+        scaleX: 1,
+        scrollTrigger: {
+          trigger: collectionRef.current,
+          start: 'top 85%',
+          end: 'bottom top',
+          scrub: 1
+        }
+      });
+
+      ScrollTrigger.refresh();
+    };
+
+    if (document.readyState === 'complete') {
+      init();
+    } else {
+      window.addEventListener('load', init);
+      return () => window.removeEventListener('load', init);
+    }
   }, []);
 
   const header = useMemo(() => (
@@ -173,18 +187,16 @@ function App() {
       <button className="theme-toggle" onClick={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}>☾ / ☀</button>
       {header}
       <main>
-        <section className="hero hero-section" id="hero" ref={heroRef}>
-          <div className="hero-content">
+        <section className="hero hero-animated" id="hero" ref={heroRef}>
+          <div className="hero-bg" aria-hidden="true"></div>
+          <div className="hero-inner">
             <p className="subtitle">Pâtisseries artisanales — douceur & magie</p>
-            <h1 className="title">La fée des gâteaux</h1>
+            <h1 className="animated-title">La fée des gâteaux</h1>
             <p className="description">Des créations gourmandes où chaque gâteau raconte une histoire féerique.</p>
             <div className="buttons">
               <button className="btn primary" onClick={() => document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' })}>Découvrir</button>
               <button className="btn secondary">Commander</button>
             </div>
-          </div>
-          <div className="hero-image">
-            <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=900&q=80" alt="cake" />
           </div>
         </section>
 
@@ -194,13 +206,6 @@ function App() {
             <p>À La fée des gâteaux, chaque création est pensée comme une petite œuvre d’art. Des textures délicates, des saveurs raffinées, et une touche de magie dans chaque détail.</p>
             <p>Layer cakes, bento cakes ou trompe-l’œil : tout est fait à la main, avec amour et précision.</p>
           </div>
-          <div className="manifesto-image">
-            <img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=900&q=80" alt="cake 2" />
-          </div>
-        </section>
-
-        <section className="collection" id="collection" ref={collectionRef}>
-          <h2 className="collection-title">Nos créations</h2>
           <div className="cards">
             {cards.map((card, index) => (
               <article className="card" key={index}>
