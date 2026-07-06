@@ -50,22 +50,33 @@ button {
   cursor: pointer;
   background: var(--card);
   color: var(--text);
-  z-index: 1000;
+  z-index: 1100;
 }
 
 /* Small visual polish for the theme toggle */
 .theme-toggle:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); transition: 0.18s ease; }
 
 .site-header {
-  position: sticky;
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(247, 241, 232, 0.98);
+  background: rgba(10, 8, 6, 0.24);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  transition: all 0.25s ease;
+  color: #fff;
+}
+
+.site-header.is-scrolled {
+  background: rgba(247, 241, 232, 0.95);
   border-bottom: 1px solid rgba(43, 29, 27, 0.12);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  color: var(--text);
+  padding: 4px 0;
 }
 
 .header-inner,
@@ -78,6 +89,11 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  transition: padding 0.25s ease;
+}
+
+.site-header.is-scrolled .header-inner {
+  padding: 12px 60px;
 }
 
 .logo {
@@ -85,9 +101,14 @@ button {
   font-weight: 700;
   letter-spacing: 0.8px;
   text-decoration: none;
+  color: #fffdf8;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
-.logo { color: var(--text); }
+.site-header.is-scrolled .logo {
+  color: var(--text);
+  text-shadow: none;
+}
 
 .main-nav {
   display: flex;
@@ -111,6 +132,66 @@ button {
   white-space: nowrap;
 }
 
+.hero-banner {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 80px;
+  background:
+    linear-gradient(90deg, rgba(17, 10, 7, 0.7) 0%, rgba(17, 10, 7, 0.35) 55%, rgba(17, 10, 7, 0.2) 100%),
+    url('https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 100%);
+}
+
+.hero-banner__content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.hero-banner__title {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.1;
+  margin: 14px 0 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.typewriter-text {
+  white-space: nowrap;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 4px;
+  color: #fff;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.hero-banner__description {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  opacity: 0.95;
+}
+
 .hero,
 .manifesto,
 .collection {
@@ -128,35 +209,10 @@ button {
   padding: 80px 60px;
 }
 
-/* Animated full-screen hero */
+/* Animated hero */
 .hero-animated {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  overflow: hidden;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('/assets/images/hero-cake.jpg');
-  background-size: cover;
-  background-position: center center;
-  filter: saturate(0.95) contrast(0.98) brightness(0.95);
-  transform: scale(1.03);
-  will-change: transform;
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 3;
-  text-align: center;
-  color: var(--text);
-  max-width: 1100px;
-  padding: 48px 24px;
+  min-height: auto;
+  padding: 100px 60px 80px;
 }
 
 .animated-title {
@@ -172,18 +228,9 @@ button {
 
 .animated-title .char { display: inline-block; transform: translateY(0.125em); }
 
-.hero-animated::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(247,241,232,0.12) 0%, rgba(247,241,232,0.35) 60%, rgba(247,241,232,0.7) 100%);
-  z-index: 2;
-  pointer-events: none;
-}
-
 .hero-animated .subtitle { opacity: 0.95; }
-.hero-animated .description { max-width: 700px; margin: 12px auto 20px; opacity: 0.95; }
-.hero-animated .buttons { justify-content: center; }
+.hero-animated .description { max-width: 700px; margin: 12px 0 20px; opacity: 0.95; }
+.hero-animated .buttons { justify-content: flex-start; }
 .hero-animated .btn { opacity: 0.98; }
 
 /* Hero visual improvements */
